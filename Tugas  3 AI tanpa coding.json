@@ -1,0 +1,161 @@
+{
+  "name": "Tugas  3 AI tanpa coding",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "halo 👋\nMy name NF ACADEMY Ada yang bisa saya bantu?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "bdca8a59-79ef-4233-b67a-547b6b98aa68",
+      "name": "When chat message received",
+      "webhookId": "b620ec29-70c2-413c-97ce-81c2fe902365"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Tentukan tugas chatbot AI web dibuat untuk menjawab pertanyaan tentang produk apa dan harganya. Anda boleh menentukan tugas selain produk dan harga. Buatlah sheet berisi data produk dan harga, atau data lain sesuai dengan tugas yang Anda berikan ke chatbot AI. Jika kesulitan menyusun tabel, Anda boleh menmbuat salinan dari tabel yang ada di tautan http://bit.ly/47ooyvr yang berisi contoh produk pelatihan dan harganya. "
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        288,
+        0
+      ],
+      "id": "1f682b52-6b39-40f2-a63d-ee668bd0db29",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        160,
+        224
+      ],
+      "id": "0058a409-a4dc-4959-a9a9-5047db0be5f8",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "CLY44JCg3B2lhZmp",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        352,
+        224
+      ],
+      "id": "ab3d9ee1-44b0-404d-adcd-e314a614cb66",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1jGupBkkhJcyoq00V4aEtjC9nz4PzT9UHj0GUVw641xA",
+          "mode": "list",
+          "cachedResultName": "n8n 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jGupBkkhJcyoq00V4aEtjC9nz4PzT9UHj0GUVw641xA/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1jGupBkkhJcyoq00V4aEtjC9nz4PzT9UHj0GUVw641xA/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        224
+      ],
+      "id": "cabbd575-6434-4389-8722-bb8d96acf0c6",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "FAxebnAmY9sVpPpw",
+          "name": "Google Sheets account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "callerPolicy": "workflowsFromSameOwner"
+  },
+  "versionId": "e7341686-bead-4f0b-b87b-1dd9080d23e3",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5cfc4b0b3b826fb8650d984127edd0d53637b093d11d6b6e3a111c4d248acee2"
+  },
+  "id": "LUPOa5N1gqekIaP0",
+  "tags": []
+}
